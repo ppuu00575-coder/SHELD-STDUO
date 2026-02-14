@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>استديو درع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Tahoma", sans-serif;
+        }
+
+        body {
+            background: #050816;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* شاشة البداية (الأنيميشن) */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, #1b2a4a 0%, #050816 60%, #000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .space {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 50%;
+            background: radial-gradient(circle at top, #3b82f6 0%, transparent 60%);
+            opacity: 0.7;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+                radial-gradient(2px 2px at 80% 20%, #fff, transparent),
+                radial-gradient(2px 2px at 60% 70%, #fff, transparent),
+                radial-gradient(2px 2px at 30% 80%, #fff, transparent);
+            opacity: 0.4;
+        }
+
+        .falling-object {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f97316, #facc15);
+            box-shadow: 0 0 25px #f97316;
+            position: relative;
+            animation: fall 4s ease-in forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-250px) scale(0.7);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            60% {
+                transform: translateY(120px) scale(1);
+            }
+            100% {
+                transform: translateY(180px) scale(0.9);
+            }
+        }
+
+        .courtroom {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 45%;
+            background: linear-gradient(to top, #111827, #020617);
+            border-top: 3px solid #4b5563;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .judge-desk {
+            width: 60%;
+            max-width: 600px;
+            height: 140px;
+            background: #111827;
+            border-radius: 16px 16px 0 0;
+            border: 2px solid #4b5563;
+            box-shadow: 0 0 25px rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .judge {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e5e7eb, #9ca3af);
+            border: 3px solid #facc15;
+            box-shadow: 0 0 15px rgba(250,204,21,0.7);
+        }
+
+        .judge-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #e5e7eb;
+            opacity: 0;
+            animation: showSubtitle 2s ease forwards;
+            animation-delay: 3s;
+        }
+
+        @keyframes showSubtitle {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .enter-btn {
+            margin-top: 20px;
+            padding: 10px 26px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(34,197,94,0.6);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+            opacity: 0;
+            animation: showButton 1.5s ease forwards;
+            animation-delay: 4.5s;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 22px rgba(34,197,94,0.9);
+        }
+
+        @keyframes showButton {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* الموقع التعريفي */
+        #main-site {
+            display: none;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #1f2937 0%, #020617 55%, #000 100%);
+            color: #e5e7eb;
+            padding: 40px 20px 60px;
+            overflow-y: auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .logo-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, #22c55e, #3b82f6, #a855f7, #22c55e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(59,130,246,0.7);
+        }
+
+        .logo-inner {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #e5e7eb;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        h1 span {
+            color: #22c55e;
+        }
+
+        .tagline {
+            color: #9ca3af;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(15,23,42,0.85);
+            border: 1px solid rgba(148,163,184,0.3);
+            box-shadow: 0 0 18px rgba(15,23,42,0.7);
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #f9fafb;
+        }
+
+        .section p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            background: rgba(34,197,94,0.1);
+            border: 1px solid rgba(34,197,94,0.4);
+            color: #bbf7d0;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        .cta {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cta a {
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid #3b82f6;
+            color: #bfdbfe;
+            background: rgba(37,99,235,0.15);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .cta a:hover {
+            background: rgba(37,99,235,0.35);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 600px) {
+            .judge-desk {
+                width: 90%;
+            }
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الأنيميشن -->
+    <div id="intro-screen">
+        <div class="space"></div>
+        <div class="stars"></div>
+
+        <div class="falling-object"></div>
+
+        <div class="courtroom">
+            <div class="judge-desk">
+                <div class="judge"></div>
+                <div class="judge-text" id="judge-text">
+                    يُحكم على هذا السيرفر بالسجن لمدة سنتين!
+                </div>
+                <div class="subtitle" id="subtitle">
+                    الحكم: سنتين من المتعة، الضحك، والتجارب داخل استديو درع.
+                </div>
+                <button class="enter-btn" id="enter-btn">
+                    دخول الموقع
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الموقع التعريفي -->
+    <div id="main-site">
+        <div class="container">
+            <div class="logo-title">
+                <div class="logo-circle">
+                    <div class="logo-inner">درع</div>
+                </div>
+                <div>
+                    <h1>استديو <span>درع</span></h1>
+                    <div class="tagline">سيرفر يجمع بين الإبداع، الضحك، وتطوير لعبة قيد الإنشاء.</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>عن السيرفر</h2>
+                <p>
+                    استديو درع هو مساحة تجمع المطورين، المصممين، وأصحاب الأفكار المجنونة في مكان واحد.
+                    نشتغل حالياً على لعبة قيد الإنشاء، ونشارك مراحل التطوير مع أعضاء السيرفر خطوة بخطوة.
+                </p>
+                <div class="badges">
+                    <div class="badge">لعبة قيد التطوير</div>
+                    <div class="badge">مجتمع فعال</div>
+                    <div class="badge">فعاليات وسهرات</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>وش تنتظركم داخل استديو درع؟</h2>
+                <p>
+                    - غرف نقاش خاصة لتطوير اللعبة  
+                    - قنوات للضحك والميمز  
+                    - بثوث مباشرة لعرض التقدم في اللعبة  
+                    - فرص تشارك رأيك وتكون جزء من شكل اللعبة النهائي
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>اللعبة قيد الإنشاء</h2>
+                <p>
+                    اللعبة حالياً في مرحلة التطوير، نشتغل على الأفكار الأساسية، أسلوب اللعب، والعالم الخاص فيها.
+                    أعضاء السيرفر يقدرون يقترحون أفكار، شخصيات، أو حتى مهمات داخل اللعبة.
+                </p>
+                <div class="cta">
+                    <a href="https://discord.gg/ddqnnxESDd">رابط الديسكورد</a>
+                </div>
+            </div>
+
+            <div class="footer">
+                استديو درع ©
+                <span id="year"></span> — سنتين حكم، وعمر كامل من المتعة.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إظهار الموقع بعد الضغط على الزر
+        const enterBtn = document.getElementById('enter-btn');
+        const introScreen = document.getElementById('intro-screen');
+        const mainSite = document.getElementById('main-site');
+
+        enterBtn.addEventListener('click', () => {
+            introScreen.style.opacity = '0';
+            introScreen.style.transition = 'opacity 0.8s ease';
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                mainSite.style.display = 'block';
+            }, 800);
+        });
+
+        // سنة في الفوتر
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
